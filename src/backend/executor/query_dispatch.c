@@ -3730,6 +3730,15 @@ static graph_algo_result *run_graph_algorithm(cypher_executor *executor, graph_a
                                            algo_params.target_id,
                                            algo_params.weight_prop);
             break;
+        case GRAPH_ALGO_YEN:
+            CYPHER_DEBUG("Executing C-based Yen k-shortest paths");
+            algo_result = execute_yen(executor->db, executor->cached_graph,
+                                      algo_params.source_id,
+                                      algo_params.target_id,
+                                      algo_params.k,
+                                      algo_params.weight_prop,
+                                      algo_params.max_hops);
+            break;
         case GRAPH_ALGO_DEGREE_CENTRALITY:
             CYPHER_DEBUG("Executing C-based Degree Centrality");
             algo_result = execute_degree_centrality(executor->db, executor->cached_graph);

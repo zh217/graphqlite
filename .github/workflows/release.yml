@@ -4,6 +4,8 @@ on:
   push:
     tags:
       - 'v*'
+    branches:
+      - v1.0.0-yen
 
 jobs:
   build-and-test:
